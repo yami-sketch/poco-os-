@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+  <title>PROJECT POCO OS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+
+<body>
+  <main class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">P</span>
+        <span>POCO OS</span>
+      </div>
+      <button class="profile" aria-label="Profile">◉</button>
+    </header>
+
+    <section class="hero glass">
+      <p class="eyebrow">YOUR DEVICE · YOUR CONTROL</p>
+      <div id="clock" class="clock">00:00</div>
+      <div id="date" class="date">Loading date...</div>
+      <div class="status">
+        <span class="status-dot"></span>
+        SYSTEM ONLINE
+      </div>
+    </section>
+
+    <h2>Device overview</h2>
+
+    <section class="cards">
+      <article class="glass info-card">
+        <span class="card-icon">▣</span>
+        <p>DEVICE</p>
+        <h3>POCO C3</h3>
+        <small>Android 10</small>
+      </article>
+
+      <article class="glass info-card">
+        <span class="card-icon">◈</span>
+        <p>NETWORK</p>
+        <h3>Wi-Fi</h3>
+        <small>Connected</small>
+      </article>
+    </section>
+
+    <h2>Quick access</h2>
+
+    <section class="shortcuts">
+      <button class="glass shortcut" data-action="wifi">
+        <span>◉</span> Wi-Fi
+      </button>
+      <button class="glass shortcut" data-action="battery">
+        <span>ϟ</span> Battery
+      </button>
+      <button class="glass shortcut" data-action="storage">
+        <span>▤</span> Storage
+      </button>
+      <button class="glass shortcut" data-action="settings">
+        <span>⚙</span> Settings
+      </button>
+    </section>
+
+    <section class="glass footer-card">
+      <p class="eyebrow">PROJECT POCO OS</p>
+      <h3>Built for your device.</h3>
+      <p>One place. More control.</p>
+    </section>
+
+    <nav class="bottom-nav glass">
+      <button class="active">⌂<small>Home</small></button>
+      <button data-action="apps">▦<small>Apps</small></button>
+      <button data-action="settings">⚙<small>Settings</small></button>
+    </nav>
+
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => console.log("POCO OS service worker registered"))
+        .catch(error => console.log("Service worker error:", error));
+    });
+  }
+  </script>
+</body>
+</html>

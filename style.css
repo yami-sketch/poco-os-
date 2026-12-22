@@ -1,0 +1,257 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #080b16;
+  --glass: rgba(255,255,255,0.075);
+  --border: rgba(255,255,255,0.13);
+  --text: #f5f6ff;
+  --muted: #929bb2;
+  --accent: #8a9cff;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 10%, #293b70 0, transparent 35%),
+    radial-gradient(circle at 90% 50%, #44245f 0, transparent 38%),
+    linear-gradient(145deg, #080b16, #101426 65%, #090b15);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.app {
+  width: min(100%, 480px);
+  margin: auto;
+  padding: 24px 18px 110px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #9caeff, #7756d8);
+  color: white;
+}
+
+.profile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: white;
+  font-size: 20px;
+}
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 12px 35px rgba(0,0,0,0.22),
+    inset 0 1px 1px rgba(255,255,255,0.12);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.hero {
+  padding: 27px 22px;
+  border-radius: 27px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  right: -65px;
+  top: -70px;
+  border-radius: 50%;
+  background: rgba(150,170,255,0.18);
+  filter: blur(25px);
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.clock {
+  font-size: 58px;
+  font-weight: 300;
+  letter-spacing: -3px;
+  margin-top: 12px;
+}
+
+.date {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  margin-top: 20px;
+  border-radius: 20px;
+  background: rgba(100,220,170,0.09);
+  color: #a2eac8;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64e7aa;
+  box-shadow: 0 0 10px #64e7aa;
+}
+
+h2 {
+  font-size: 17px;
+  margin: 26px 0 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.info-card {
+  padding: 18px;
+  border-radius: 20px;
+  min-width: 0;
+}
+
+.card-icon {
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.info-card p {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-top: 14px;
+}
+
+.info-card h3 {
+  font-size: 17px;
+  margin-top: 5px;
+}
+
+.info-card small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-size: 11px;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.shortcut {
+  padding: 17px 12px;
+  border-radius: 17px;
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+}
+
+.shortcut span {
+  color: var(--accent);
+  font-size: 19px;
+  margin-right: 10px;
+}
+
+.footer-card {
+  border-radius: 22px;
+  padding: 21px;
+  margin-top: 28px;
+}
+
+.footer-card h3 {
+  margin-top: 10px;
+  font-size: 19px;
+}
+
+.footer-card > p:last-child {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 32px), 440px);
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  border-radius: 22px;
+  z-index: 10;
+}
+
+.bottom-nav button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 19px;
+}
+
+.bottom-nav button small {
+  font-size: 10px;
+}
+
+.bottom-nav button.active {
+  color: #aabaff;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: scale(0.96);
+}

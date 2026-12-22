@@ -1,0 +1,12 @@
+{
+  "name": "PROJECT POCO OS",
+  "short_name": "POCO OS",
+  "description": "A personal smart dashboard and shortcut companion for POCO.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080b16",
+  "theme_color": "#080b16",
+  "icons": []
+}
