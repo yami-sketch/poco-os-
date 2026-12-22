@@ -91,3 +91,31 @@ document.querySelectorAll("button").forEach(button => {
 });
 
 console.log("PROJECT POCO OS initialized successfully.");
+// PROJECT POCO OS — Dynamic Island Controller
+
+const island = document.getElementById("dynamicIsland");
+const islandText = document.getElementById("islandText");
+
+function showIsland(message) {
+  if (!island || !islandText) return;
+
+  islandText.textContent = message;
+  island.style.width = "220px";
+
+  clearTimeout(window.islandTimer);
+
+  window.islandTimer = setTimeout(() => {
+    islandText.textContent = "POCO OS READY";
+    island.style.width = "145px";
+  }, 3000);
+}
+
+// Connect dashboard notifications to the island
+const originalNotify = notify;
+
+notify = function(message) {
+  originalNotify(message);
+  showIsland(message);
+};
+
+console.log("POCO OS Dynamic Island initialized.");

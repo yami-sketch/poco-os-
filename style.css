@@ -255,3 +255,44 @@ button {
 button:active {
   transform: scale(0.96);
 }
+/* PROJECT POCO OS — Dynamic Island */
+
+.dynamic-island {
+  width: 145px;
+  min-height: 38px;
+  margin: 0 auto 24px;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 30px;
+
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  transition: all 0.3s ease;
+}
+
+.island-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8ba8ff;
+  box-shadow: 0 0 10px #8ba8ff;
+}
+
+.island-text {
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
